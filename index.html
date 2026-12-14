@@ -4,59 +4,353 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hemdem Apps</title>
+  <meta name="description" content="Hemdem Apps — mobile apps, Linux desktop tools, and software by Eren Ergin." />
+  <meta name="theme-color" content="#07090f" />
+  <meta property="og:title" content="Hemdem Apps" />
+  <meta property="og:description" content="Mobile apps, Linux desktop utilities, and interactive software by Eren Ergin." />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
-  <style>
-    :root { color-scheme: dark; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: #0b0b0c;
-      color: #f4f4f5;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      padding: 24px;
-      box-sizing: border-box;
-    }
-    main {
-      max-width: 560px;
-      width: 100%;
-      background: #141417;
-      border: 1px solid #27272a;
-      border-radius: 16px;
-      padding: 32px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-    .brand img {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      flex-shrink: 0;
-    }
-    h1 { margin: 0; font-size: 1.75rem; }
-    p { color: #a1a1aa; line-height: 1.6; }
-    a { color: #38bdf8; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    ul { padding-left: 20px; line-height: 1.8; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="module" src="assets/app.js"></script>
 </head>
 <body>
-  <main>
-    <div class="brand">
-      <img src="logo.svg" alt="Hemdem Apps logo" width="56" height="56" />
-      <h1>Hemdem Apps</h1>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="#top" aria-label="Hemdem Apps Home">
+        <img src="logo.svg" alt="" width="38" height="38" fetchpriority="high" />
+        <span class="brand-name">Hemdem Apps</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <span data-i18n="nav.menu">Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#apps" data-i18n="nav.apps">Apps</a></li>
+          <li><a href="#founder" data-i18n="nav.founder">Developer</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="privacy-policy.html" data-i18n="nav.privacy">Privacy</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch language"
+        >
+          <span class="lang-code" id="lang-label">TR</span>
+        </button>
+      </div>
     </div>
-    <p>Independent mobile applications and interactive physics experiments.</p>
-    <ul>
-      <li><strong>ADHD Sandbox</strong> — 2D interactive physics &amp; fluid playground</li>
-      <li><a href="privacy-policy.html">Privacy Policy (ADHD Sandbox)</a></li>
-      <li>Contact: <a href="mailto:hemdem.apps@gmail.com">hemdem.apps@gmail.com</a></li>
-    </ul>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas class="hero-canvas" id="studio-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <button
+        type="button"
+        class="canvas-pause-btn"
+        id="sim-toggle"
+        aria-label="Pause background motion"
+      >
+        <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+        <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="7 4 20 12 7 20 7 4" />
+        </svg>
+      </button>
+
+      <div class="container hero-content">
+        <h1 id="hero-title" data-i18n="hero.title">
+          Mobile apps &amp; Linux desktop tools.
+        </h1>
+        <p class="hero-lead" data-i18n="hero.lead">
+          Hemdem Apps is where Eren Ergin builds interactive simulations, Linux hardware and audio utilities, and practical everyday software in Rust and Flutter.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apps" data-i18n="hero.ctaPrimary">Browse Apps</a>
+          <a class="btn btn-secondary" href="https://github.com/ErenErgin78" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="apps" aria-labelledby="apps-title">
+      <div class="container">
+        <div class="catalog-header reveal">
+          <div class="section-head">
+            <h2 id="apps-title" data-i18n="apps.title">Apps &amp; Tools</h2>
+            <p class="section-desc" data-i18n="apps.subtitle">
+              Released applications, open-source Linux tools, and upcoming projects.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter apps by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
+            <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false" data-i18n="filter.mobile">Mobile</button>
+            <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false" data-i18n="filter.tools">Desktop &amp; Linux</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- ADHD Sandbox -->
+          <article class="app-card app-card-featured reveal" data-category="mobile">
+            <div class="app-card-top">
+              <div class="app-title-group">
+                <img
+                  class="app-icon"
+                  src="assets/adhd-sandbox-logo.svg"
+                  alt="ADHD Sandbox icon"
+                  width="72"
+                  height="72"
+                  loading="lazy"
+                />
+                <div>
+                  <div class="badge-row">
+                    <span class="pill pill-live" data-i18n="status.released">Released</span>
+                    <span class="pill pill-accent" data-i18n="cat.mobile">Mobile</span>
+                    <span class="pill">Android</span>
+                  </div>
+                  <h3>ADHD Sandbox</h3>
+                </div>
+              </div>
+              <div class="app-card-actions">
+                <a class="btn btn-secondary btn-sm" href="privacy-policy.html" data-i18n="adhd.privacy">Privacy Policy</a>
+                <a class="btn btn-ghost btn-sm" href="mailto:hemdem.apps@gmail.com?subject=ADHD%20Sandbox%20Feedback" data-i18n="adhd.feedback">Feedback</a>
+              </div>
+            </div>
+
+            <p class="app-summary" data-i18n="adhd.summary">
+              2D physics and fluid sandbox with rigid shapes, freehand drawings, rotating hollow walls, breakable blocks, force fields, joints, and GPU metaball liquids — paired with pentatonic marimba audio and rainbow trails.
+            </p>
+
+            <ul class="feature-chips" aria-label="ADHD Sandbox highlights">
+              <li data-i18n="adhd.chip1">Rust + Rapier2D FFI</li>
+              <li data-i18n="adhd.chip2">PBF Fluid + GLSL Metaball</li>
+              <li data-i18n="adhd.chip3">Freehand Drawing</li>
+              <li data-i18n="adhd.chip4">Pentatonic Marimba Audio</li>
+              <li data-i18n="adhd.chip5">5 Built-in Templates</li>
+              <li data-i18n="adhd.chip6">Wall / Void / Teleport</li>
+            </ul>
+
+            <details class="app-details">
+              <summary data-i18n="adhd.more">Technical details</summary>
+              <div class="details-body">
+                <p data-i18n="adhd.detail1">
+                  Built with Flutter, Flame, and a compiled Rust physics engine (libadhd_liquid) running fixed 1/60s steps with 6 sub-steps, continuous collision detection (CCD), analytical anti-tunneling, and a 2048-cell spatial hash fluid solver.
+                </p>
+                <p data-i18n="adhd.detail2">
+                  Includes 5 editable templates (Escape Rings, Chaos Pendulum, Multiplying Bounce, Orbital Dance, Brick Breaker), bilingual EN/TR UI, local scene storage, and an automatic FPS watchdog.
+                </p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Tuxeren Control Center -->
+          <article class="app-card reveal" data-category="tools">
+            <div class="app-card-top">
+              <div class="app-title-group">
+                <div class="app-monogram icon-cyan" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="21" x2="4" y2="14" />
+                    <line x1="4" y1="10" x2="4" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12" y2="3" />
+                    <line x1="20" y1="21" x2="20" y2="16" />
+                    <line x1="20" y1="12" x2="20" y2="3" />
+                    <line x1="1" y1="14" x2="7" y2="14" />
+                    <line x1="9" y1="8" x2="15" y2="8" />
+                    <line x1="17" y1="16" x2="23" y2="16" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="badge-row">
+                    <span class="pill pill-live" data-i18n="status.oss">Open Source</span>
+                    <span class="pill" data-i18n="cat.linux">Linux · CLI</span>
+                  </div>
+                  <h3>Tuxeren Control Center</h3>
+                </div>
+              </div>
+            </div>
+
+            <p class="app-summary" data-i18n="tuxeren.summary">
+              Hardware Control Center and CLI written in Rust for Uniwill / Tongfang chassis laptops running Linux.
+            </p>
+
+            <ul class="feature-chips">
+              <li>Rust</li>
+              <li>Linux</li>
+              <li>Uniwill / Tongfang</li>
+              <li>GUI &amp; CLI</li>
+            </ul>
+
+            <div class="card-footer-links">
+              <a class="text-link" href="https://github.com/ErenErgin78/Tuxeren-Control-Center" target="_blank" rel="noopener noreferrer" data-i18n="card.viewGithub">View on GitHub →</a>
+            </div>
+          </article>
+
+          <!-- Audiover -->
+          <article class="app-card reveal" data-category="tools">
+            <div class="app-card-top">
+              <div class="app-title-group">
+                <div class="app-monogram icon-amber" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="23" />
+                    <line x1="8" y1="23" x2="16" y2="23" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="badge-row">
+                    <span class="pill pill-live" data-i18n="status.oss">Open Source</span>
+                    <span class="pill" data-i18n="cat.tools">Linux Desktop</span>
+                  </div>
+                  <h3>Audiover</h3>
+                </div>
+              </div>
+            </div>
+
+            <p class="app-summary" data-i18n="audiover.summary">
+              Low-latency real-time voice changer and soundboard for Linux built with Rust and Tauri. Routes live audio effects through a virtual microphone into Discord and OBS with global hotkeys.
+            </p>
+
+            <ul class="feature-chips">
+              <li>Rust + Tauri</li>
+              <li>Linux</li>
+              <li>AppImage · .deb · .rpm</li>
+            </ul>
+
+            <div class="card-footer-links">
+              <a class="text-link" href="https://github.com/ErenErgin78/Audiover" target="_blank" rel="noopener noreferrer" data-i18n="card.viewGithub">View on GitHub →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="founder" aria-labelledby="founder-title">
+      <div class="container">
+        <div class="founder-layout reveal">
+          <div class="founder-main">
+            <p class="section-eyebrow" data-i18n="founder.eyebrow">Developer</p>
+            <h2 id="founder-title">Eren Ergin</h2>
+            <p class="founder-role" data-i18n="founder.role">Full-Stack Developer &amp; AI Software Engineer</p>
+            <p class="founder-bio" data-i18n="founder.bio">
+              Management Information Systems student at Marmara University (Erasmus at Université Catholique de Lille). Working on full-stack web apps, native Linux/mobile software, and applied LLM/RAG systems.
+            </p>
+
+            <div class="social-row">
+              <a class="btn btn-primary" href="https://github.com/ErenErgin78" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+                </svg>
+                <span>GitHub · ErenErgin78</span>
+              </a>
+
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/eren_ergin" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+                <span>LinkedIn · eren_ergin</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="founder-side" aria-label="Core technologies and other projects">
+            <div class="side-block">
+              <h3 data-i18n="founder.stackTitle">Stack</h3>
+              <ul class="stack-list">
+                <li>Rust</li>
+                <li>Python</li>
+                <li>TypeScript</li>
+                <li>C# / .NET Core</li>
+                <li>Flutter / Dart</li>
+                <li>React</li>
+                <li>FastAPI</li>
+                <li>Tauri</li>
+                <li>PyTorch / LangChain</li>
+                <li>PostgreSQL / Docker</li>
+              </ul>
+            </div>
+
+            <div class="side-block">
+              <h3 data-i18n="founder.otherTitle">Other Projects</h3>
+              <dl class="mini-projects">
+                <div>
+                  <dt>BusinessRAG</dt>
+                  <dd data-i18n="founder.businessrag">On-premise enterprise RAG platform with Qdrant, BM42 sparse retrieval &amp; rerankers.</dd>
+                </div>
+                <div>
+                  <dt>UMAY &amp; AnimaLLM</dt>
+                  <dd data-i18n="founder.aiml">Award-winning ML crop advisor and LoRA fine-tuned RAG + function-calling LLM assistant.</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+            <p class="contact-desc" data-i18n="contact.desc">
+              For app support, bug reports, or questions, send an email directly.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:hemdem.apps@gmail.com">hemdem.apps@gmail.com</a>
+            <a class="btn btn-ghost" href="privacy-policy.html" data-i18n="contact.privacy">Privacy Policy (ADHD Sandbox)</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo.svg" alt="" width="24" height="24" loading="lazy" />
+        <span>© 2026 Hemdem Apps · Eren Ergin</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/ErenErgin78" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/eren_ergin" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:hemdem.apps@gmail.com" data-i18n="footer.email">Email</a></li>
+        <li><a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
